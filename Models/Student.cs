@@ -25,6 +25,8 @@ namespace UniversityManagementSystem.Models
 
         public string Status { get; set; } = "Active";
 
+        public string? IdentityUserId { get; set; }
+
         public ICollection<Enrollment> Enrollments { get; set; } = new List<Enrollment>();
 
 
