@@ -361,39 +361,3 @@ MigrationBackup/
 
 # Fody - auto-generated XML schema
 FodyWeavers.xsd
-
-
-
-
-
-@model UniversityManagementSystem.ViewModels.StudentResultViewModel
-
-<h3>Results — @Model.StudentName</h3>
-
-<table class="table">
-    <thead>
-        <tr>
-            <th>Course</th>
-            <th>Attendance %</th>
-            <th>Midterm</th>
-            <th>Quiz</th>
-            <th>Final</th>
-            <th>Total</th>
-            <th>Result</th>
-        </tr>
-    </thead>
-    <tbody>
-        @foreach (var row in Model.Results)
-        {
-            <tr class="@(row.Result == "Debarred" ? "table-danger" : row.Result == "Failed" ? "table-warning" : "")">
-                <td>@row.CourseTitle</td>
-                <td>@row.AttendancePercentage%</td>
-                <td>@row.MidtermScore</td>
-                <td>@row.QuizScore</td>
-                <td>@row.FinalScore</td>
-                <td>@row.TotalScore</td>
-                <td><strong>@row.Result</strong></td>
-            </tr>
-        }
-    </tbody>
-</table>

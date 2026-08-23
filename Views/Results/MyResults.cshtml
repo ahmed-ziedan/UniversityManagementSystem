@@ -6,7 +6,7 @@
     <thead>
         <tr>
             <th>Course</th>
-            <th>Attendance %</th>
+            <th>Attendance</th>
             <th>Midterm</th>
             <th>Quiz</th>
             <th>Final</th>
@@ -19,7 +19,7 @@
         {
             <tr class="@(row.Result == "Debarred" ? "table-danger" : row.Result == "Failed" ? "table-warning" : "")">
                 <td>@row.CourseTitle</td>
-                <td>@row.AttendancePercentage</td>
+                <td>@row.AttendancePercentage%</td>
                 <td>@row.MidtermScore</td>
                 <td>@row.QuizScore</td>
                 <td>@row.FinalScore</td>
