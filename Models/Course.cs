@@ -31,7 +31,7 @@ namespace UniversityManagementSystem.Models
         public decimal PassMark { get; set; } = 60;
 
         [Range(0, 100)]
-        public decimal MinAttendancePrecentage { get; set; }
+        public decimal MinAttendancePrecentage  { get; set; }
 
         public int? MaxStudent { get; set; }
 
@@ -44,3 +44,8 @@ namespace UniversityManagementSystem.Models
 
     }
 }
+
+
+
+
+

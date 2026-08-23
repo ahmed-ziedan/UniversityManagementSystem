@@ -1,22 +1,175 @@
-html {
-  font-size: 14px;
-}
-
-@media (min-width: 768px) {
-  html {
-    font-size: 16px;
-  }
-}
-
-.btn:focus, .btn:active:focus, .btn-link.nav-link:focus, .form-control:focus, .form-check-input:focus {
-  box-shadow: 0 0 0 0.1rem white, 0 0 0 0.25rem #258cfb;
-}
-
-html {
-  position: relative;
-  min-height: 100%;
+:root {
+    --ink: #1B2430;
+    --paper: #F3F1E8;
+    --paper-raised: #FBFAF6;
+    --seal: #7A2E2E;
+    --brass: #B08D3D;
+    --ivy: #3F6E52;
+    --rust: #9C3B28;
+    --amber: #C7791F;
+    --line: #D8D2C4;
+    --muted: #6B6558;
+    --font-display: 'Fraunces', serif;
+    --font-body: 'IBM Plex Sans', sans-serif;
+    --font-mono: 'IBM Plex Mono', monospace;
+    /* Bootstrap variable overrides */
+    --bs-body-bg: var(--paper);
+    --bs-body-color: var(--ink);
+    --bs-body-font-family: var(--font-body);
+    --bs-primary: var(--seal);
+    --bs-primary-rgb: 122, 46, 46;
+    --bs-border-color: var(--line);
+    --bs-link-color: var(--seal);
+    --bs-link-hover-color: var(--rust);
 }
 
 body {
-  margin-bottom: 60px;
+    background-color: var(--paper);
+    color: var(--ink);
+    font-family: var(--font-body);
 }
+
+h1, h2, h3, h4, .display-4 {
+    font-family: var(--font-display);
+    color: var(--ink);
+    font-weight: 600;
+}
+
+/* ] Status Stamp  */
+.stamp {
+    display: inline-block;
+    padding: 2px 10px;
+    border: 2px solid currentColor;
+    border-radius: 3px;
+    outline: 1px solid currentColor;
+    outline-offset: 2px;
+    font-family: var(--font-body);
+    font-weight: 700;
+    font-size: 0.72rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    transform: rotate(-2deg);
+    background: transparent;
+}
+
+.stamp-success {
+    color: var(--ivy);
+}
+
+.stamp-danger {
+    color: var(--rust);
+}
+
+.stamp-warning {
+    color: var(--amber);
+}
+
+.stamp-muted {
+    color: var(--muted);
+}
+
+/* Index Card */
+.index-card {
+    background: var(--paper-raised);
+    border: 1px solid var(--line);
+    border-radius: 4px;
+    padding: 1.25rem;
+    position: relative;
+}
+
+    .index-card::after {
+        content: "";
+        position: absolute;
+        top: 0;
+        right: 0;
+        border-width: 0 14px 14px 0;
+        border-style: solid;
+        border-color: transparent var(--line) transparent transparent;
+    }
+
+    .index-card .stat-number {
+        font-family: var(--font-display);
+        font-size: 2.25rem;
+        font-weight: 600;
+        line-height: 1;
+    }
+
+    .index-card .stat-label {
+        font-family: var(--font-body);
+        font-size: 0.8rem;
+        color: var(--muted);
+        text-transform: uppercase;
+        letter-spacing: 0.04em;
+    }
+
+/* Ledger Table */
+table.ledger {
+    width: 100%;
+    border-collapse: collapse;
+    background: var(--paper-raised);
+}
+
+    table.ledger th {
+        text-align: left;
+        font-size: 0.78rem;
+        text-transform: uppercase;
+        letter-spacing: 0.05em;
+        color: var(--muted);
+        border-bottom: 2px solid var(--ink);
+        padding: 0.6rem 0.75rem;
+    }
+
+    table.ledger td {
+        border-bottom: 1px solid var(--line);
+        padding: 0.6rem 0.75rem;
+        vertical-align: middle;
+    }
+
+    table.ledger .mono {
+        font-family: var(--font-mono);
+    }
+
+/*  Buttons  */
+.btn-primary {
+    background-color: var(--seal);
+    border-color: var(--seal);
+    border-radius: 4px;
+    font-weight: 600;
+}
+
+    .btn-primary:hover {
+        background-color: var(--rust);
+        border-color: var(--rust);
+    }
+
+.btn-outline-secondary {
+    color: var(--ink);
+    border-color: var(--ink);
+    border-radius: 4px;
+}
+
+.btn-danger {
+    background-color: transparent;
+    border-color: var(--rust);
+    color: var(--rust);
+    border-radius: 4px;
+}
+
+    .btn-danger:hover {
+        background-color: var(--rust);
+        color: white;
+    }
+
+/* Role accent bar (Sidebar)  */
+.role-accent-admin {
+    border-top: 4px solid var(--ink);
+}
+
+.role-accent-doctor {
+    border-top: 4px solid var(--seal);
+}
+
+.role-accent-student {
+    border-top: 4px solid var(--ivy);
+}
+

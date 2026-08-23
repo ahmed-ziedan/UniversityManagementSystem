@@ -6,7 +6,7 @@
     <h1 class="display-4">University Management System</h1>
     @if (User.Identity != null && User.Identity.IsAuthenticated)
     {
-        <p>أهلاً @User.Identity.Name</p>
+        <p>Hello @User.Identity.Name</p>
     }
     else
     {

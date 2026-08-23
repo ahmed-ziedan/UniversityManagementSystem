@@ -1,42 +1,48 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Threading.Tasks;
+﻿using Microsoft.AspNetCore.Authorization;
+using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.Rendering;
 using Microsoft.EntityFrameworkCore;
+
+using System.Collections.Generic;
+using System.Linq;
+
 using UniversityManagementSystem.Data;
 using UniversityManagementSystem.Models;
+using UniversityManagementSystem.Utilities;
 
 namespace UniversityManagementSystem.Controllers
 {
+    [Authorize(Roles ="Admin")]
     public class DoctorsController : Controller
     {
-        private readonly ApplicationDbContext _context;
+        private readonly ApplicationDbContext _db;
+        private readonly UserManager<IdentityUser> _userManager;
 
-        public DoctorsController(ApplicationDbContext context)
+        public DoctorsController(ApplicationDbContext db, UserManager<IdentityUser> userManager)
         {
-            _context = context;
+            _db = db;
+            _userManager = userManager;
         }
 
         // GET: Doctors
         public async Task<IActionResult> Index()
         {
-            var applicationDbContext = _context.Doctors.Include(d => d.Department);
+            var applicationDbContext = _db.Doctors.Include(d => d.Department);
             return View(await applicationDbContext.ToListAsync());
         }
 
         // GET: Doctors/Details/5
-        public async Task<IActionResult> Details(int? id)
+        public async Task<IActionResult> Details(int? Id)
         {
-            if (id == null)
+            if (Id == null)
             {
                 return NotFound();
             }
 
-            var doctor = await _context.Doctors
+            var doctor = await _db.Doctors
                 .Include(d => d.Department)
-                .FirstOrDefaultAsync(m => m.Id == id);
+                .FirstOrDefaultAsync(m => m.Id == Id);
             if (doctor == null)
             {
                 return NotFound();
@@ -48,7 +54,7 @@ namespace UniversityManagementSystem.Controllers
         // GET: Doctors/Create
         public IActionResult Create()
         {
-            ViewData["DepartmentId"] = new SelectList(_context.Departments, "id", "name");
+            ViewData["DepartmentId"] = new SelectList(_db.Departments, "Id", "Name");
             return View();
         }
 
@@ -61,26 +67,52 @@ namespace UniversityManagementSystem.Controllers
         {
             if (ModelState.IsValid)
             {
-                _context.Add(doctor);
-                await _context.SaveChangesAsync();
+                var identityUser = new IdentityUser
+                {
+                    UserName = doctor.Email,
+                    Email = doctor.Email,
+                    EmailConfirmed = true
+                };
+
+                var generatedPassword = PasswordGenerator.Generate();
+                var result = await _userManager.CreateAsync(identityUser, generatedPassword);
+
+                if (!result.Succeeded)
+                {
+                    foreach (var error in result.Errors)
+                        ModelState.AddModelError("", error.Description);
+
+                    ViewData["DepartmentId"] = new SelectList(_db.Departments, "Id", "Name", doctor.DepartmentId);
+                    return View(doctor);
+                }
+
+                await _userManager.AddToRoleAsync(identityUser, "Doctor");
+
+                doctor.IdentityUserId = identityUser.Id;
+                _db.Add(doctor);
+                await _db.SaveChangesAsync();
+
+                TempData["GeneratedAccountEmail"] = doctor.Email;
+                TempData["GeneratedPassword"] = generatedPassword;
+
                 return RedirectToAction(nameof(Index));
             }
-            ViewData["DepartmentId"] = new SelectList(_context.Departments, "id", "name", doctor.DepartmentId);
+            ViewData["DepartmentId"] = new SelectList(_db.Departments, "Id", "Name", doctor.DepartmentId);
             return View(doctor);
         }
 
         // GET: Doctors/Edit/5
-        public async Task<IActionResult> Edit(int? id)
+        public async Task<IActionResult> Edit(int? Id)
         {
-          if(id == null)
+          if(Id == null)
                 return NotFound();
 
-            var doctor = await _context.Doctors.FindAsync(id);
+            var doctor = await _db.Doctors.FindAsync(Id);
             if (doctor == null)
             {
                 return NotFound();
             }
-            ViewData["DepartmentId"] = new SelectList(_context.Departments, "id", "name", doctor.DepartmentId);
+            ViewData["DepartmentId"] = new SelectList(_db.Departments, "Id", "Name", doctor.DepartmentId);
             return View(doctor);
         }
 
@@ -89,9 +121,9 @@ namespace UniversityManagementSystem.Controllers
         // For more details, see http://go.microsoft.com/fwlink/?LinkId=317598.
         [HttpPost]
         [ValidateAntiForgeryToken]
-        public async Task<IActionResult> Edit(int id, [Bind("Id,FullName,Email,DepartmentId")] Doctor doctor)
+        public async Task<IActionResult> Edit(int Id, [Bind("Id,FullName,Email,DepartmentId")] Doctor doctor)
         {
-            if (id != doctor.Id)
+            if (Id != doctor.Id)
             {
                 return NotFound();
             }
@@ -100,8 +132,8 @@ namespace UniversityManagementSystem.Controllers
             {
                 try
                 {
-                    _context.Update(doctor);
-                    await _context.SaveChangesAsync();
+                    _db.Update(doctor);
+                    await _db.SaveChangesAsync();
                 }
                 catch (DbUpdateConcurrencyException)
                 {
@@ -116,21 +148,21 @@ namespace UniversityManagementSystem.Controllers
                 }
                 return RedirectToAction(nameof(Index));
             }
-            ViewData["DepartmentId"] = new SelectList(_context.Departments, "id", "name", doctor.DepartmentId);
+            ViewData["DepartmentId"] = new SelectList(_db.Departments, "Id", "Name", doctor.DepartmentId);
             return View(doctor);
         }
 
         // GET: Doctors/Delete/5
-        public async Task<IActionResult> Delete(int? id)
+        public async Task<IActionResult> Delete(int? Id)
         {
-            if (id == null)
+            if (Id == null)
             {
                 return NotFound();
             }
 
-            var doctor = await _context.Doctors
-                .Include(d => d.Department)
-                .FirstOrDefaultAsync(m => m.Id == id);
+            var doctor = await _db.Doctors
+                .Include(d=>d.Department)
+                .FirstOrDefaultAsync(m => m.Id == Id);
             if (doctor == null)
             {
                 return NotFound();
@@ -142,21 +174,21 @@ namespace UniversityManagementSystem.Controllers
         // POST: Doctors/Delete/5
         [HttpPost, ActionName("Delete")]
         [ValidateAntiForgeryToken]
-        public async Task<IActionResult> DeleteConfirmed(int id)
+        public async Task<IActionResult> DeleteConfirmed(int Id)
         {
-            var doctor = await _context.Doctors.FindAsync(id);
+            var doctor = await _db.Doctors.FindAsync(Id);
             if (doctor != null)
             {
-                _context.Doctors.Remove(doctor);
+                _db.Doctors.Remove(doctor);
             }
 
-            await _context.SaveChangesAsync();
+            await _db.SaveChangesAsync();
             return RedirectToAction(nameof(Index));
         }
 
-        private bool DoctorExists(int id)
+        private bool DoctorExists(int Id)
         {
-            return _context.Doctors.Any(e => e.Id == id);
+            return _db.Doctors.Any(e => e.Id == Id);
         }
     }
 }
