@@ -1,0 +1,51 @@
+﻿@model List<UniversityManagementSystem.ViewModels.AvailableCourseViewModel>
+
+<h3>Available Courses</h3>
+
+@if (TempData["Error"] != null)
+{
+    <div class="alert alert-danger">@TempData["Error"]</div>
+}
+@if (TempData["Success"] != null)
+{
+    <div class="alert alert-success">@TempData["Success"]</div>
+}
+
+<table class="table">
+    <thead>
+        <tr>
+            <th>Course code</th>
+            <th>Course name</th>
+            <th>Doctor</th>
+            <th>Credit hours</th>
+            <th>Enrolled count</th>
+            <th></th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var course in Model)
+        {
+            <tr>
+                <td>@course.CourseCode</td>
+                <td>@course.Title</td>
+                <td>@course.DoctorName</td>
+                <td>@course.CreditHours</td>
+                <td>@course.EnrolledCount / @course.MaxStudent</td>
+                <td>
+                    @if (course.AlreadyEnrolled)
+                    {
+                        <span class="badge bg-secondary">مسجل بالفعل</span>
+                    }
+                    else
+                    {
+                        <form asp-action="Enroll" method="post">
+                            <input type="hidden" name="courseId" value="@course.CourseId" />
+                            <input type="hidden" name="academicTerm" value="First 2026/2027" />
+                            <button type="submit" class="btn btn-primary btn-sm">Enroll</button>
+                        </form>
+                    }
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>

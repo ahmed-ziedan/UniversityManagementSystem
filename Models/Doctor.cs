@@ -17,6 +17,8 @@ namespace UniversityManagementSystem.Models
         public int DepartmentId { get; set; }
 
         public Department? Department { get; set; }
+
+        public string? IdentityUserId { get; set; }
         public ICollection<Course> Courses { get; set; } = new List<Course>();
     }
 }

@@ -1,0 +1,43 @@
+﻿@model UniversityManagementSystem.ViewModels.TakeAttendanceViewModel
+
+<h3>@Model.CourseTitle — @Model.SessionDate.ToShortDateString()</h3>
+
+@if (TempData["Success"] != null)
+{
+    <div class="alert alert-success">@TempData["Success"]</div>
+}
+
+<form asp-action="Take" method="get" class="mb-3 d-flex align-items-center gap-2">
+    <input type="hidden" name="courseId" value="@Model.CourseId" />
+    <label class="mb-0">Select date:</label>
+    <input type="date" name="sessionDate" value="@Model.SessionDate.ToString("yyyy-MM-dd")" class="form-control" style="width:auto" />
+    <button type="submit" class="btn btn-secondary btn-sm">View</button>
+</form>
+
+<form asp-action="Take" method="post">
+    <input type="hidden" asp-for="CourseId" />
+    <input type="hidden" asp-for="SessionDate" />
+
+    <table class="table">
+        <thead>
+            <tr><th>Code</th><th>Name</th><th>Present</th></tr>
+        </thead>
+        <tbody>
+            @for (int i = 0; i < Model.StudentRows.Count; i++)
+            {
+                <tr>
+                    <td>@Model.StudentRows[i].StudentCode</td>
+                    <td>@Model.StudentRows[i].StudentName</td>
+                    <td>
+                        <input type="hidden" asp-for="StudentRows[i].StudentId" />
+                        <input type="hidden" asp-for="StudentRows[i].StudentName" />
+                        <input type="hidden" asp-for="StudentRows[i].StudentCode" />
+                        <input type="checkbox" asp-for="StudentRows[i].IsPresent" />
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+
+    <button type="submit" class="btn btn-primary">Save attendance</button>
+</form>

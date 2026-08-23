@@ -1,6 +1,7 @@
 using Microsoft.AspNetCore.Identity;
 using Microsoft.EntityFrameworkCore;
 using UniversityManagementSystem.Data;
+using UniversityManagementSystem.Services;
 
 namespace UniversityManagementSystem
 {
@@ -25,9 +26,10 @@ namespace UniversityManagementSystem
             .AddEntityFrameworkStores<ApplicationDbContext>()
             .AddDefaultTokenProviders();
 
-            
-         
 
+
+            builder.Services.AddScoped<IAttendanceService, AttendanceService>();
+            builder.Services.AddScoped<IGradeService, GradeService>();
             var app = builder.Build();
 
             if (!app.Environment.IsDevelopment())

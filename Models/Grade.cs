@@ -1,4 +1,5 @@
 ﻿using System.ComponentModel.DataAnnotations;
+using System.ComponentModel.DataAnnotations.Schema;
 
 namespace UniversityManagementSystem.Models
 {
@@ -14,20 +15,21 @@ namespace UniversityManagementSystem.Models
         public int CourseId { get; set; }
         public Course Course { get; set; }
 
-        [Range(0, 100)]
+        
         public decimal MidtermScore { get; set; }
         public decimal MidtermMax { get; set; }
 
-        [Range(0, 100)]
+        
         public decimal QuizScore { get; set; }
         public decimal QuizMax { get; set; } 
 
-        [Range(0, 100)]
+        
         public decimal FinalScore { get; set; }
         public decimal FinalMax { get; set; } 
 
         public DateTime CreatedAt { get; set; } = DateTime.Now;
- 
+
+        [NotMapped]
         public decimal TotalScore => MidtermScore + QuizScore + FinalScore;
     }
 }

@@ -8,7 +8,7 @@ using Microsoft.EntityFrameworkCore;
 using UniversityManagementSystem.Data;
 using UniversityManagementSystem.Models;
 
-namespace UniversityManagementSystem.Controllers
+ namespace UniversityManagementSystem.Controllers
 {
     public class CoursesController : Controller
     {
@@ -27,9 +27,9 @@ namespace UniversityManagementSystem.Controllers
         }
 
         // GET: Courses/Details/5
-        public async Task<IActionResult> Details(int? id)
+        public async Task<IActionResult> Details(int? Id)
         {
-            if (id == null)
+            if (Id == null)
             {
                 return NotFound();
             }
@@ -37,7 +37,7 @@ namespace UniversityManagementSystem.Controllers
             var course = await _context.Courses
                 .Include(c => c.Doctor)
                 .Include(c => c.department)
-                .FirstOrDefaultAsync(m => m.Id == id);
+                .FirstOrDefaultAsync(m => m.Id == Id);
             if (course == null)
             {
                 return NotFound();
@@ -50,7 +50,7 @@ namespace UniversityManagementSystem.Controllers
         public IActionResult Create()
         {
             ViewData["DoctorId"] = new SelectList(_context.Doctors, "Id", "Email");
-            ViewData["DepartmentId"] = new SelectList(_context.Departments, "id", "name");
+            ViewData["DepartmentId"] = new SelectList(_context.Departments, "Id", "Name");
             return View();
         }
 
@@ -59,7 +59,7 @@ namespace UniversityManagementSystem.Controllers
         // For more details, see http://go.microsoft.com/fwlink/?LinkId=317598.
         [HttpPost]
         [ValidateAntiForgeryToken]
-        public async Task<IActionResult> Create([Bind("Id,CourseId,Title,CreditHours,DepartmentId,DoctorId,PassMark,MinAttendancePrecentage,MaxStudent")] Course course)
+        public async Task<IActionResult> Create([Bind("Id,CourseId,Title,CreditHours,DepartmentId,DoctorId,PassMark,MinAttendancePercentage,MaxStudent")] Course course)
         {
             if (ModelState.IsValid)
             {
@@ -68,25 +68,25 @@ namespace UniversityManagementSystem.Controllers
                 return RedirectToAction(nameof(Index));
             }
             ViewData["DoctorId"] = new SelectList(_context.Doctors, "Id", "Email", course.DoctorId);
-            ViewData["DepartmentId"] = new SelectList(_context.Departments, "id", "name", course.DepartmentId);
+            ViewData["DepartmentId"] = new SelectList(_context.Departments, "Id", "Name", course.DepartmentId);
             return View(course);
         }
 
         // GET: Courses/Edit/5
-        public async Task<IActionResult> Edit(int? id)
+        public async Task<IActionResult> Edit(int? Id)
         {
-            if (id == null)
+            if (Id == null)
             {
                 return NotFound();
             }
 
-            var course = await _context.Courses.FindAsync(id);
+            var course = await _context.Courses.FindAsync(Id);
             if (course == null)
             {
                 return NotFound();
             }
             ViewData["DoctorId"] = new SelectList(_context.Doctors, "Id", "Email", course.DoctorId);
-            ViewData["DepartmentId"] = new SelectList(_context.Departments, "id", "name", course.DepartmentId);
+            ViewData["DepartmentId"] = new SelectList(_context.Departments, "Id", "Name", course.DepartmentId);
             return View(course);
         }
 
@@ -95,9 +95,9 @@ namespace UniversityManagementSystem.Controllers
         // For more details, see http://go.microsoft.com/fwlink/?LinkId=317598.
         [HttpPost]
         [ValidateAntiForgeryToken]
-        public async Task<IActionResult> Edit(int id, [Bind("Id,CourseId,Title,CreditHours,DepartmentId,DoctorId,PassMark,MinAttendancePrecentage,MaxStudent")] Course course)
+        public async Task<IActionResult> Edit(int Id, [Bind("Id,CourseId,Title,CreditHours,DepartmentId,DoctorId,PassMark,MinAttendancePercentage,MaxStudent")] Course course)
         {
-            if (id != course.Id)
+            if (Id != course.Id)
             {
                 return NotFound();
             }
@@ -123,14 +123,14 @@ namespace UniversityManagementSystem.Controllers
                 return RedirectToAction(nameof(Index));
             }
             ViewData["DoctorId"] = new SelectList(_context.Doctors, "Id", "Email", course.DoctorId);
-            ViewData["DepartmentId"] = new SelectList(_context.Departments, "id", "name", course.DepartmentId);
+            ViewData["DepartmentId"] = new SelectList(_context.Departments, "Id", "Name", course.DepartmentId);
             return View(course);
         }
 
         // GET: Courses/Delete/5
-        public async Task<IActionResult> Delete(int? id)
+        public async Task<IActionResult> Delete(int? Id)
         {
-            if (id == null)
+            if (Id == null)
             {
                 return NotFound();
             }
@@ -138,7 +138,7 @@ namespace UniversityManagementSystem.Controllers
             var course = await _context.Courses
                 .Include(c => c.Doctor)
                 .Include(c => c.department)
-                .FirstOrDefaultAsync(m => m.Id == id);
+                .FirstOrDefaultAsync(m => m.Id == Id);
             if (course == null)
             {
                 return NotFound();
@@ -150,9 +150,9 @@ namespace UniversityManagementSystem.Controllers
         // POST: Courses/Delete/5
         [HttpPost, ActionName("Delete")]
         [ValidateAntiForgeryToken]
-        public async Task<IActionResult> DeleteConfirmed(int id)
+        public async Task<IActionResult> DeleteConfirmed(int Id)
         {
-            var course = await _context.Courses.FindAsync(id);
+            var course = await _context.Courses.FindAsync(Id);
             if (course != null)
             {
                 _context.Courses.Remove(course);
@@ -162,9 +162,9 @@ namespace UniversityManagementSystem.Controllers
             return RedirectToAction(nameof(Index));
         }
 
-        private bool CourseExists(int id)
+        private bool CourseExists(int Id)
         {
-            return _context.Courses.Any(e => e.Id == id);
+            return _context.Courses.Any(e => e.Id == Id);
         }
     }
 }

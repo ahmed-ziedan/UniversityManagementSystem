@@ -31,7 +31,7 @@ namespace UniversityManagementSystem.Controllers
         public async Task<IActionResult> AvailableCourses()
         {
             var student = await GetCurrentStudentAsync();
-            var courses = _db.Courses.Where(c => c.DepartmentId == student.DepartmentId).
+            var courses = await _db.Courses.Where(c => c.DepartmentId == student.DepartmentId && c.IsActive ).
                 Select(c => new AvailableCourseViewModel
                 {
                     CourseId = c.Id,
@@ -47,6 +47,61 @@ namespace UniversityManagementSystem.Controllers
 
             return View(courses);
 
-        } 
+        }
+
+        [HttpPost]
+        public async Task<IActionResult> Enroll(int courseId, string academicTerm)
+        {
+            var student = await GetCurrentStudentAsync();
+            var course = await _db.Courses.FindAsync(courseId);
+
+        
+            if (student.Status != "Active")
+            {
+                TempData["Error"] = "Your status is inactive, you cannot register.";
+                return RedirectToAction(nameof(AvailableCourses));
+            }
+
+         
+            if (course == null || !course.IsActive)
+            {
+                TempData["Error"] = "The course is unavailable.";
+                return RedirectToAction(nameof(AvailableCourses));
+            }
+
+      
+            bool alreadyEnrolled = await _db.Enrollments.AnyAsync(e =>
+                e.StudentId == student.Id && e.CourseId == courseId && e.AcademicTerm == academicTerm);
+            if (alreadyEnrolled)
+            {
+                TempData["Error"] = "You are already registered for this course for this semster.";
+                return RedirectToAction(nameof(AvailableCourses));
+            }
+
+        
+            if (course.MaxStudent.HasValue)
+            {
+                var currentCount = await _db.Enrollments.CountAsync(e =>
+                    e.CourseId == courseId && e.Status == "Enrolled");
+                if (currentCount >= course.MaxStudent.Value)
+                {
+                    TempData["Error"] = "The course has reached its maximum capacity for students.";
+                    return RedirectToAction(nameof(AvailableCourses));
+                }
+            }
+
+            _db.Enrollments.Add(new Enrollment
+            {
+                StudentId = student.Id,
+                CourseId = courseId,
+                AcademicTerm = academicTerm,
+                Status = "Enrolled"
+            });
+            await _db.SaveChangesAsync();
+
+            TempData["Success"] = "enrolling was successful.";
+            return RedirectToAction(nameof(AvailableCourses));
+        }
+
     }
 }

@@ -36,7 +36,7 @@ namespace UniversityManagementSystem.Controllers
             }
 
             var department = await _context.Departments
-                .FirstOrDefaultAsync(m => m.id == id);
+                .FirstOrDefaultAsync(m => m.Id == id);
 
             if (department == null)
                 return NotFound();
@@ -87,7 +87,7 @@ namespace UniversityManagementSystem.Controllers
         [ValidateAntiForgeryToken]
         public async Task<IActionResult> Edit(int id, [Bind("id,name,description,isActive")] Department department)
         {
-            if(id != department.id)
+            if(id != department.Id)
                 return NotFound();
 
             if (ModelState.IsValid)
@@ -99,7 +99,7 @@ namespace UniversityManagementSystem.Controllers
                 }
                 catch (DbUpdateConcurrencyException)
                 {
-                    if (!DepartmentExists(department.id))
+                    if (!DepartmentExists(department.Id))
                     {
                         return NotFound();
                     }
@@ -120,7 +120,7 @@ namespace UniversityManagementSystem.Controllers
                 return NotFound();
 
             var department = await _context.Departments
-                .FirstOrDefaultAsync(m => m.id == id);
+                .FirstOrDefaultAsync(m => m.Id == id);
             if (department == null)
             {
                 return NotFound();
@@ -145,7 +145,7 @@ namespace UniversityManagementSystem.Controllers
 
         private bool DepartmentExists(int id)
         {
-            return _context.Departments.Any(e => e.id == id);
+            return _context.Departments.Any(e => e.Id == id);
         }
     }
 }
