@@ -7,81 +7,85 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Fraunces:wght@500;600;700&family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css">
     <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
     <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
     <link rel="stylesheet" href="~/UniversityManagementSystem.styles.css" asp-append-version="true" />
 </head>
 <body>
-    <header>
-        <nav class="navbar navbar-expand-sm navbar-toggleable-sm navbar-light bg-white border-bottom box-shadow mb-3">
-            <div class="container-fluid">
-                <a class="navbar-brand" asp-area="" asp-controller="Home" asp-action="Index">UniversityManagementSystem</a>
-                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target=".navbar-collapse" aria-controls="navbarSupportedContent"
-                        aria-expanded="false" aria-label="Toggle navigation">
-                    <span class="navbar-toggler-icon"></span>
-                </button>
-                <div class="navbar-collapse collapse d-sm-inline-flex justify-content-between">
-                    <ul class="navbar-nav flex-grow-1">
-                        <li class="nav-item">
-                            <a class="nav-link text-dark" asp-area="" asp-controller="Home" asp-action="Index">Home</a>
-                        </li>
-                        <li class="nav-item">
-                            <a class="nav-link text-dark" asp-area="" asp-controller="Home" asp-action="Privacy">Privacy</a>
-                        </li>
-                    </ul>
-                    @if (User.Identity != null && User.Identity.IsAuthenticated)
-                    {
-                        @if (User.IsInRole("Student"))
-                        {
-                            <a class="nav-link text-dark" asp-controller="Results" asp-action="MyResults">
-                                <button type="submit" class="btn btn-outline-primary">My Results</button>
+    <div class="d-flex">
+        <nav class="sidebar
+            @(User.IsInRole("Admin") ? "role-accent-admin" : User.IsInRole("Doctor") ? "role-accent-doctor" : User.IsInRole("Student") ? "role-accent-student" : "")"
+             style="width: 260px; min-height: 100vh; background: var(--paper-raised); border-right: 1px solid var(--line);">
 
-                            </a>
-                        }
-
-                        @if (User.Identity != null && User.Identity.IsAuthenticated)
-                        {
-                            <form asp-controller="Account" asp-action="Logout" method="post" class="d-flex">
-                                <button type="submit" class="btn btn-outline-danger">Logout</button>
-                            </form>
-                        }
-                    }
-
-                  
+            @if (User.Identity != null && User.Identity.IsAuthenticated)
+            {
+                <!-- Profile Card -->
+                <div class="p-3 border-bottom" style="border-color: var(--line) !important;">
+                    <div class="d-flex align-items-center gap-2 mb-2">
+                        <i class="bi bi-person-circle" style="font-size: 2.2rem; color: var(--muted);"></i>
+                        <div>
+                            <div style="font-family: var(--font-display); font-weight: 600;">
+                                @(ViewData["DisplayName"] ?? User.Identity.Name)
+                            </div>
+                        </div>
+                    </div>
+                    <div class="d-flex gap-3 small">
+                        <a asp-controller="Account" asp-action="ChangePassword">Change Password</a>
+                        <form asp-controller="Account" asp-action="Logout" method="post" class="m-0">
+                            <button type="submit" class="btn btn-link p-0 small" style="color: var(--rust);">Logout</button>
+                        </form>
+                    </div>
                 </div>
-            </div>
+
+                <!-- Nav List -->
+                <div class="nav flex-column p-2">
+                    <a class="nav-list-item" asp-controller="Home" asp-action="Index">
+                        <i class="bi bi-grid"></i> Dashboard
+                    </a>
+
+                    @if (User.IsInRole("Admin"))
+                    {
+                        <a class="nav-list-item" asp-controller="Departments" asp-action="Index"><i class="bi bi-diagram-3"></i> Departments</a>
+                        <a class="nav-list-item" asp-controller="Students" asp-action="Index"><i class="bi bi-mortarboard"></i> Students</a>
+                        <a class="nav-list-item" asp-controller="Doctors" asp-action="Index"><i class="bi bi-person-badge"></i> Doctors</a>
+                        <a class="nav-list-item" asp-controller="Courses" asp-action="Index"><i class="bi bi-journal-bookmark"></i> Courses</a>
+                    }
+                    else if (User.IsInRole("Student"))
+                    {
+                        <a class="nav-list-item" asp-controller="Enrollments" asp-action="AvailableCourses"><i class="bi bi-journal-plus"></i> Available Courses</a>
+                        <a class="nav-list-item" asp-controller="Results" asp-action="MyResults"><i class="bi bi-clipboard-data"></i> My Results</a>
+                    }
+                </div>
+            }
+            else
+            {
+                <div class="p-3"><a asp-controller="Account" asp-action="Login">Login</a></div>
+            }
         </nav>
-    </header>
-    <div class="container">
-        @if (TempData["GeneratedPassword"] != null)
-        {
-            <div class="alert alert-warning">
-                Account created for <strong>@TempData["GeneratedAccountEmail"]</strong> —
-                password: <strong>@TempData["GeneratedPassword"]</strong>
-                <br /><small>Save this now, it won't be shown again.</small>
-            </div>
-        }
-        @if (TempData["Success"] != null)
-        {
-            <div class="alert alert-success">@TempData["Success"]</div>
-        }
-        @if (TempData["Error"] != null)
-        {
-            <div class="alert alert-danger">@TempData["Error"]</div>
-        }
-        <main role="main" class="pb-3">
+
+        <main class="flex-grow-1 p-4">
+            @if (TempData["GeneratedPassword"] != null)
+            {
+                <div class="alert alert-warning">
+                    Account created for <strong>@TempData["GeneratedAccountEmail"]</strong> —
+                    temporary password: <strong>@TempData["GeneratedPassword"]</strong>
+                    <br /><small>Copy this now, it won't be shown again.</small>
+                </div>
+            }
+            @if (TempData["Success"] != null)
+            {
+                <div class="alert" style="background:var(--paper-raised); border:1px solid var(--ivy); color:var(--ivy);">@TempData["Success"]</div>
+            }
+            @if (TempData["Error"] != null)
+            {
+                <div class="alert" style="background:var(--paper-raised); border:1px solid var(--rust); color:var(--rust);">@TempData["Error"]</div>
+            }
+
             @RenderBody()
         </main>
     </div>
 
-    <footer class="border-top footer text-muted">
-        <div class="container">
-            &copy; 2026 - UniversityManagementSystem - <a asp-area="" asp-controller="Home" asp-action="Privacy">Privacy</a>
-        </div>
-    </footer>
-    <script src="~/lib/jquery/dist/jquery.min.js"></script>
-    <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
-    <script src="~/js/site.js" asp-append-version="true"></script>
     @await RenderSectionAsync("Scripts", required: false)
 </body>
 </html>

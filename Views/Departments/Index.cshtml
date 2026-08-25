@@ -7,9 +7,9 @@
 <h1>Index</h1>
 
 <p>
-    <a asp-action="Create">Create New</a>
+    <a asp-action="Create" class="btn btn-primary mb-3">+ New Course</a>
 </p>
-<table class="table">
+<table class="ledger">
     <thead>
         <tr>
             <th>
@@ -34,7 +34,7 @@
                 @Html.DisplayFor(modelItem => item.Description)
             </td>
             <td>
-                @Html.DisplayFor(modelItem => item.IsActive)
+                    @(item.IsActive ? Html.Stamp("ACTIVE", "success") : Html.Stamp("INACTIVE", "danger"))
             </td>
             <td>
                 <a asp-action="Edit" asp-route-Id="@item.Id">Edit</a> |

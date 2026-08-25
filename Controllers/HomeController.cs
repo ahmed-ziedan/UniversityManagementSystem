@@ -29,6 +29,7 @@ namespace UniversityManagementSystem.Controllers
             var model = new HomeDashboardViewModel();
             var userId = _userManager.GetUserId(User);
 
+
             if (User.IsInRole("Admin"))
             {
                 model.Admin = new AdminDashboardViewModel
@@ -80,6 +81,10 @@ namespace UniversityManagementSystem.Controllers
                     }).ToList()
                 };
             }
+
+
+            ViewData["DisplayName"] = User.IsInRole("Admin") ? "Admin"
+    : model.Doctor?.DoctorName ?? model.Student?.StudentName ?? User.Identity!.Name;
 
             return View(model);
         }

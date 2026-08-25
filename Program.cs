@@ -26,7 +26,10 @@ namespace UniversityManagementSystem
             .AddEntityFrameworkStores<ApplicationDbContext>()
             .AddDefaultTokenProviders();
 
-
+            builder.Services.ConfigureApplicationCookie(options =>
+            {
+                options.LoginPath = "/Account/Login";
+            });
 
             builder.Services.AddScoped<IAttendanceService, AttendanceService>();
             builder.Services.AddScoped<IGradeService, GradeService>();
@@ -47,9 +50,9 @@ namespace UniversityManagementSystem
 
             app.MapControllerRoute(
                 name: "default",
-                pattern: "{controller=Home}/{action=Index}/{id?}");
+                pattern: "{controller=Account}/{action=Login}/{id?}");
 
-    
+
             using (var scope = app.Services.CreateScope())
             {
                 await SeedData.InitializeAsync(scope.ServiceProvider);

@@ -1,15 +1,70 @@
-﻿@{
-    ViewData["Title"] = "Home";
+﻿@model UniversityManagementSystem.ViewModels.HomeDashboardViewModel
+
+@{
+    ViewData["Title"] = "Dashboard";
 }
 
-<div class="text-center">
-    <h1 class="display-4">University Management System</h1>
-    @if (User.Identity != null && User.Identity.IsAuthenticated)
-    {
-        <p>Hello @User.Identity.Name</p>
-    }
-    else
-    {
-        <p><a asp-controller="Account" asp-action="Login">Login</a></p>
-    }
-</div>
+@if (Model.Admin != null)
+{
+    <h1>Admin Dashboard</h1>
+    <div class="row g-3 mt-2">
+        <div class="col-md-2"><div class="index-card"><div class="stat-number">@Model.Admin.TotalStudents</div><div class="stat-label">Students</div></div></div>
+        <div class="col-md-2"><div class="index-card"><div class="stat-number">@Model.Admin.TotalDoctors</div><div class="stat-label">Doctors</div></div></div>
+        <div class="col-md-2"><div class="index-card"><div class="stat-number">@Model.Admin.TotalCourses</div><div class="stat-label">Courses</div></div></div>
+        <div class="col-md-2"><div class="index-card"><div class="stat-number">@Model.Admin.TotalDepartments</div><div class="stat-label">Departments</div></div></div>
+        <div class="col-md-2">
+            <div class="index-card">
+                <div class="stat-number" style="color: var(--rust);">@Model.Admin.DebarredStudentsCount</div>
+                <div class="stat-label">Debarred</div>
+            </div>
+        </div>
+    </div>
+}
+
+@if (Model.Doctor != null)
+{
+    <h1>Welcome, @Model.Doctor.DoctorName</h1>
+    <table class="ledger mt-3">
+        <thead><tr><th>Course</th><th>Enrolled Students</th><th></th></tr></thead>
+        <tbody>
+            @foreach (var c in Model.Doctor.Courses)
+            {
+                <tr>
+                    <td>@c.CourseTitle</td>
+                    <td class="mono">@c.EnrolledStudentsCount</td>
+                    <td>
+                        <a class="btn btn-outline-secondary btn-sm" asp-controller="Attendance" asp-action="Take" asp-route-courseId="@c.CourseId">Take Attendance</a>
+                        <a class="btn btn-outline-secondary btn-sm" asp-controller="Grades" asp-action="Enter" asp-route-courseId="@c.CourseId">Enter Grades</a>
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+}
+
+@if (Model.Student != null)
+{
+    <h1>Welcome, @Model.Student.StudentName</h1>
+    <table class="ledger mt-3">
+        <thead><tr><th>Course</th><th>Attendance</th><th>Status</th></tr></thead>
+        <tbody>
+            @foreach (var c in Model.Student.Courses)
+            {
+                <tr>
+                    <td>@c.CourseTitle</td>
+                    <td class="mono">@c.AttendancePercentage%</td>
+                    <td>
+                        @if (c.IsDebarred)
+                        {
+                            @Html.Stamp("DEBARRED", "danger")
+                        }
+                        else
+                        {
+                            @Html.Stamp("ACTIVE", "success")
+                        }
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+}

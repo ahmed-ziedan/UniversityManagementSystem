@@ -17,7 +17,14 @@ namespace UniversityManagementSystem.Controllers
         }
 
         [HttpGet]
-        public IActionResult Login() => View(new LoginViewModel());
+        public IActionResult Login()
+        {
+            if(User.Identity != null && User.Identity.IsAuthenticated)
+            return RedirectToAction("Index", "Home");
+
+            return View(new LoginViewModel());
+        }
+        
 
         [HttpPost]
         public async Task<IActionResult> Login(LoginViewModel model)
