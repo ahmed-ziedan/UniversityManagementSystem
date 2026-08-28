@@ -101,5 +101,53 @@ namespace UniversityManagementSystem.Controllers
             return RedirectToAction(nameof(AvailableCourses));
         }
 
+        [HttpPost]
+        public async Task<IActionResult> Drop(int enrollmentId)
+        {
+            var student = await _currentUser.GetCurrentStudentAsync();
+            var enrollment = await _db.Enrollments.FirstOrDefaultAsync(e =>
+                e.Id == enrollmentId && e.StudentId == student.Id);
+
+            if (enrollment == null) return NotFound();
+
+         
+            var hasGrades = await _db.Grades.AnyAsync(g =>
+                g.StudentId == student.Id && g.CourseId == enrollment.CourseId);
+            if (hasGrades)
+            {
+                TempData["Error"] = "The course cannot be deleted after grades recorded.";
+                return RedirectToAction(nameof(AvailableCourses));
+            }
+
+            enrollment.Status = "Dropped";
+            await _db.SaveChangesAsync();
+            TempData["Success"] = "Course deleted.";
+            return RedirectToAction(nameof(AvailableCourses));
+        }
+
+        //ADMIN ROLES
+        [Authorize(Roles = "Admin")]
+        public async Task<IActionResult> Index()
+        {
+            var enrollments = await _db.Enrollments
+                .Include(e => e.Student).Include(e => e.Course)
+                .ToListAsync();
+            return View(enrollments);
+        }
+
+        [Authorize(Roles = "Admin"), HttpPost]
+        public async Task<IActionResult> Cancel(int id)
+        {
+            var enrollment = await _db.Enrollments.FindAsync(id);
+            if (enrollment != null)
+            {
+                enrollment.Status = "Dropped";
+                await _db.SaveChangesAsync();
+            }
+            return RedirectToAction(nameof(Index));
+        }
+
     }
+
+
 }

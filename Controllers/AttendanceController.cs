@@ -28,7 +28,7 @@ namespace UniversityManagementSystem.Controllers
         [HttpGet]
         public async Task<IActionResult> Take(int courseId, DateTime? sessionDate)
         {
-            var doctor = await _currentUser.GetCurrentStudentAsync();
+            var doctor = await _currentUser.GetCurrentDoctorAsync();
             var course = await _db.Courses.FirstOrDefaultAsync(c => c.Id == courseId);
 
           
