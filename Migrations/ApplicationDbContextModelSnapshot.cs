@@ -278,7 +278,7 @@ namespace UniversityManagementSystem.Migrations
                     b.Property<int?>("MaxStudent")
                         .HasColumnType("int");
 
-                    b.Property<decimal>("MinAttendancePrecentage")
+                    b.Property<decimal>("MinAttendancePercentage")
                         .HasColumnType("decimal(18,2)");
 
                     b.Property<decimal>("PassMark")
@@ -550,7 +550,7 @@ namespace UniversityManagementSystem.Migrations
 
             modelBuilder.Entity("UniversityManagementSystem.Models.Course", b =>
                 {
-                    b.HasOne("UniversityManagementSystem.Models.Department", "department")
+                    b.HasOne("UniversityManagementSystem.Models.Department", "Department")
                         .WithMany("Courses")
                         .HasForeignKey("DepartmentId")
                         .OnDelete(DeleteBehavior.Cascade)
@@ -561,9 +561,9 @@ namespace UniversityManagementSystem.Migrations
                         .HasForeignKey("DoctorId")
                         .OnDelete(DeleteBehavior.SetNull);
 
-                    b.Navigation("Doctor");
+                    b.Navigation("Department");
 
-                    b.Navigation("department");
+                    b.Navigation("Doctor");
                 });
 
             modelBuilder.Entity("UniversityManagementSystem.Models.Doctor", b =>

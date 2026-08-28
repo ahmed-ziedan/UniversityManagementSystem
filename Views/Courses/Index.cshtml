@@ -22,7 +22,7 @@
                 @Html.DisplayNameFor(model => model.CreditHours)
             </th>
             <th>
-                @Html.DisplayNameFor(model => model.department)
+                @Html.DisplayNameFor(model => model.Department)
             </th>
             <th>
                 @Html.DisplayNameFor(model => model.Doctor)
@@ -31,7 +31,7 @@
                 @Html.DisplayNameFor(model => model.PassMark)
             </th>
             <th>
-                @Html.DisplayNameFor(model => model.MinAttendancePrecentage)
+                @Html.DisplayNameFor(model => model.MinAttendancePercentage)
             </th>
             <th>
                 @Html.DisplayNameFor(model => model.MaxStudent)
@@ -52,7 +52,7 @@
                 @Html.DisplayFor(modelItem => item.CreditHours)
             </td>
             <td>
-                @Html.DisplayFor(modelItem => item.department.Name)
+                @Html.DisplayFor(modelItem => item.Department.Name)
             </td>
             <td>
                 @Html.DisplayFor(modelItem => item.Doctor.Email)
@@ -61,7 +61,7 @@
                 @Html.DisplayFor(modelItem => item.PassMark)
             </td>
                 <td class="mono">
-                @Html.DisplayFor(modelItem => item.MinAttendancePrecentage)
+                    @Html.DisplayFor(modelItem => item.MinAttendancePercentage)
             </td>
                 <td class="mono">
                 @Html.DisplayFor(modelItem => item.MaxStudent)

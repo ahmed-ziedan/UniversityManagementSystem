@@ -1,4 +1,5 @@
 using Microsoft.AspNetCore.Identity;
+using Microsoft.Data.SqlClient;
 using Microsoft.EntityFrameworkCore;
 using UniversityManagementSystem.Data;
 using UniversityManagementSystem.Services;
@@ -33,6 +34,10 @@ namespace UniversityManagementSystem
 
             builder.Services.AddScoped<IAttendanceService, AttendanceService>();
             builder.Services.AddScoped<IGradeService, GradeService>();
+
+            builder.Services.AddHttpContextAccessor();
+            builder.Services.AddScoped<ICurrentUserService, CurrentUserService>();
+
             var app = builder.Build();
 
             if (!app.Environment.IsDevelopment())

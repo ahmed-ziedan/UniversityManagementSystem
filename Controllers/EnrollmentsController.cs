@@ -4,6 +4,7 @@ using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
 using UniversityManagementSystem.Data;
 using UniversityManagementSystem.Models;
+using UniversityManagementSystem.Services;
 using UniversityManagementSystem.ViewModels;
 
 namespace UniversityManagementSystem.Controllers
@@ -14,23 +15,20 @@ namespace UniversityManagementSystem.Controllers
     {
         private readonly ApplicationDbContext _db;
         private readonly UserManager<IdentityUser> _userManager;
+        private readonly ICurrentUserService _currentUser;
 
-        public EnrollmentsController(ApplicationDbContext db, UserManager<IdentityUser> userManager)
+        public EnrollmentsController(ApplicationDbContext db, UserManager<IdentityUser> userManager, ICurrentUserService currentUser)
         {
             _db = db;
             _userManager = userManager;
+            _currentUser = currentUser;
         }
 
-        private async Task<Student> GetCurrentStudentAsync()
-        {
-            var userId = _userManager.GetUserId(User);
-            return await _db.Students.FirstAsync(s => s.IdentityUserId == userId);
-
-        }
+ 
 
         public async Task<IActionResult> AvailableCourses()
         {
-            var student = await GetCurrentStudentAsync();
+            var student = await _currentUser.GetCurrentStudentAsync();
             var courses = await _db.Courses.Where(c => c.DepartmentId == student.DepartmentId && c.IsActive ).
                 Select(c => new AvailableCourseViewModel
                 {
@@ -52,7 +50,7 @@ namespace UniversityManagementSystem.Controllers
         [HttpPost]
         public async Task<IActionResult> Enroll(int courseId, string academicTerm)
         {
-            var student = await GetCurrentStudentAsync();
+            var student = await _currentUser.GetCurrentStudentAsync();
             var course = await _db.Courses.FindAsync(courseId);
 
         

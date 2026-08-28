@@ -13,26 +13,22 @@ namespace UniversityManagementSystem.Controllers
     {
         private readonly ApplicationDbContext _db;
         private readonly IAttendanceService _attendanceService;
-        private readonly UserManager<IdentityUser> _userManager;
+        private readonly ICurrentUserService _currentUser;
 
-        public AttendanceController(ApplicationDbContext db, IAttendanceService attendanceService,
-            UserManager<IdentityUser> userManager)
+
+        public AttendanceController(ApplicationDbContext db, IAttendanceService attendanceService, ICurrentUserService currentUser)
         {
             _db = db;
             _attendanceService = attendanceService;
-            _userManager = userManager;
+            _currentUser = currentUser;
         }
 
-        private async Task<UniversityManagementSystem.Models.Doctor> GetCurrentDoctorAsync()
-        {
-            var userId = _userManager.GetUserId(User);
-            return await _db.Doctors.FirstAsync(d => d.IdentityUserId == userId);
-        }
+   
 
         [HttpGet]
         public async Task<IActionResult> Take(int courseId, DateTime? sessionDate)
         {
-            var doctor = await GetCurrentDoctorAsync();
+            var doctor = await _currentUser.GetCurrentStudentAsync();
             var course = await _db.Courses.FirstOrDefaultAsync(c => c.Id == courseId);
 
           
@@ -70,7 +66,7 @@ namespace UniversityManagementSystem.Controllers
         [HttpPost]
         public async Task<IActionResult> Take(TakeAttendanceViewModel model)
         {
-            var doctor = await GetCurrentDoctorAsync();
+            var doctor = await _currentUser.GetCurrentDoctorAsync();
             var course = await _db.Courses.FindAsync(model.CourseId);
             if (course == null || course.DoctorId != doctor.Id)
                 return Forbid();

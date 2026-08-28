@@ -21,7 +21,7 @@ namespace UniversityManagementSystem.Models
         [Required]
         public int DepartmentId { get; set; }
 
-        public Department? department { get; set; }
+        public Department? Department { get; set; }
 
         public int? DoctorId { get; set; }
 
@@ -31,7 +31,7 @@ namespace UniversityManagementSystem.Models
         public decimal PassMark { get; set; } = 60;
 
         [Range(0, 100)]
-        public decimal MinAttendancePrecentage  { get; set; }
+        public decimal MinAttendancePercentage { get; set; }
 
         public int? MaxStudent { get; set; }
 

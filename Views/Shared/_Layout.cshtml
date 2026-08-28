@@ -14,8 +14,7 @@
 </head>
 <body>
     <div class="d-flex">
-        <nav class="sidebar
-            @(User.IsInRole("Admin") ? "role-accent-admin" : User.IsInRole("Doctor") ? "role-accent-doctor" : User.IsInRole("Student") ? "role-accent-student" : "")"
+        <nav class="sidebar"
              style="width: 260px; min-height: 100vh; background: var(--paper-raised); border-right: 1px solid var(--line);">
 
             @if (User.Identity != null && User.Identity.IsAuthenticated)
@@ -26,7 +25,7 @@
                         <i class="bi bi-person-circle" style="font-size: 2.2rem; color: var(--muted);"></i>
                         <div>
                             <div style="font-family: var(--font-display); font-weight: 600;">
-                                @(ViewData["DisplayName"] ?? User.Identity.Name)
+                                @await Component.InvokeAsync("CurrentUserName")
                             </div>
                         </div>
                     </div>

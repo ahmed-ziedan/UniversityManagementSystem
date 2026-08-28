@@ -34,7 +34,7 @@ namespace UniversityManagementSystem.Services
             var percentage = CalculateAttendancePercentage(studentId, courseId);
 
       
-            enrollment.IsDebarred = percentage < course.MinAttendancePrecentage;
+            enrollment.IsDebarred = percentage < course.MinAttendancePercentage;
             _db.SaveChanges();
         }
 

@@ -2,6 +2,7 @@
 using System.Collections.Generic;
 using System.Linq;
 using System.Threading.Tasks;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.Rendering;
 using Microsoft.EntityFrameworkCore;
@@ -10,6 +11,7 @@ using UniversityManagementSystem.Models;
 
  namespace UniversityManagementSystem.Controllers
 {
+    [Authorize(Roles = "Admin")]
     public class CoursesController : Controller
     {
         private readonly ApplicationDbContext _context;
@@ -22,7 +24,7 @@ using UniversityManagementSystem.Models;
         // GET: Courses
         public async Task<IActionResult> Index()
         {
-            var applicationDbContext = _context.Courses.Include(c => c.Doctor).Include(c => c.department);
+            var applicationDbContext = _context.Courses.Include(c => c.Doctor).Include(c => c.Department);
             return View(await applicationDbContext.ToListAsync());
         }
 
@@ -36,7 +38,7 @@ using UniversityManagementSystem.Models;
 
             var course = await _context.Courses
                 .Include(c => c.Doctor)
-                .Include(c => c.department)
+                .Include(c => c.Department)
                 .FirstOrDefaultAsync(m => m.Id == Id);
             if (course == null)
             {
@@ -137,7 +139,7 @@ using UniversityManagementSystem.Models;
 
             var course = await _context.Courses
                 .Include(c => c.Doctor)
-                .Include(c => c.department)
+                .Include(c => c.Department)
                 .FirstOrDefaultAsync(m => m.Id == Id);
             if (course == null)
             {

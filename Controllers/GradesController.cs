@@ -14,26 +14,19 @@ namespace UniversityManagementSystem.Controllers
     {
         private readonly ApplicationDbContext _db;
         private readonly IGradeService _gradeService;
-        private readonly UserManager<IdentityUser> _userManager;
+        private readonly ICurrentUserService _currentUser;
 
-        public GradesController(ApplicationDbContext db, IGradeService gradeService,
-            UserManager<IdentityUser> userManager)
+        public GradesController(ApplicationDbContext db, IGradeService gradeService, ICurrentUserService currentUser)
         {
             _db = db;
             _gradeService = gradeService;
-            _userManager = userManager;
-        }
-
-        private async Task<Doctor> GetCurrentDoctorAsync()
-        {
-            var userId = _userManager.GetUserId(User);
-            return await _db.Doctors.FirstAsync(d => d.IdentityUserId == userId);
+            _currentUser = currentUser;
         }
 
         [HttpGet]
         public async Task<IActionResult> Enter(int courseId)
         {
-            var doctor = await GetCurrentDoctorAsync();
+            var doctor = await _currentUser.GetCurrentDoctorAsync();
             var course = await _db.Courses.FirstOrDefaultAsync(c => c.Id == courseId);
 
            
@@ -73,7 +66,7 @@ namespace UniversityManagementSystem.Controllers
         [HttpPost]
         public async Task<IActionResult> Enter(EnterGradesViewModel model)
         {
-            var doctor = await GetCurrentDoctorAsync();
+            var doctor = await _currentUser.GetCurrentDoctorAsync();
             var course = await _db.Courses.FindAsync(model.CourseId);
             if (course == null || course.DoctorId != doctor.Id)
                 return Forbid();

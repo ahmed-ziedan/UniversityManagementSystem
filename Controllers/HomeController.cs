@@ -83,9 +83,6 @@ namespace UniversityManagementSystem.Controllers
             }
 
 
-            ViewData["DisplayName"] = User.IsInRole("Admin") ? "Admin"
-    : model.Doctor?.DoctorName ?? model.Student?.StudentName ?? User.Identity!.Name;
-
             return View(model);
         }
 
