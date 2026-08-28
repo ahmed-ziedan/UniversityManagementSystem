@@ -1,0 +1,41 @@
+﻿@model IEnumerable<UniversityManagementSystem.Models.Enrollment>
+
+@{
+    ViewData["Title"] = "Enrollments";
+}
+
+<h1>Enrollments</h1>
+
+<table class="table">
+    <thead>
+        <tr>
+            <th>Student</th>
+            <th>Course</th>
+            <th>Term</th>
+            <th>Status</th>
+            <th></th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var e in Model)
+        {
+            <tr>
+                <td>@e.Student?.FullName</td>
+                <td>@e.Course?.Title</td>
+                <td>@e.AcademicTerm</td>
+                <td>@e.Status</td>
+                <td>
+                    @if (e.Status == "Enrolled")
+                    {
+                        <form asp-action="Cancel" asp-route-id="@e.Id" method="post" class="d-inline">
+                            <button type="submit" class="btn btn-sm btn-outline-danger"
+                                    onclick="return confirm('Cancel this enrollment?');">
+                                Cancel
+                            </button>
+                        </form>
+                    }
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>

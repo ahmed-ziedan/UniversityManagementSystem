@@ -2,6 +2,7 @@
 {
     public class AvailableCourseViewModel
     {
+        public int? EnrollmentId { get; set; }
         public int CourseId { get; set; }
         public string CourseCode { get; set; }
         public string Title { get; set; }

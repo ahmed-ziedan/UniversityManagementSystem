@@ -24,12 +24,12 @@ namespace UniversityManagementSystem.Controllers
             _currentUser = currentUser;
         }
 
- 
+
 
         public async Task<IActionResult> AvailableCourses()
         {
             var student = await _currentUser.GetCurrentStudentAsync();
-            var courses = await _db.Courses.Where(c => c.DepartmentId == student.DepartmentId && c.IsActive ).
+            var courses = await _db.Courses.Where(c => c.DepartmentId == student.DepartmentId && c.IsActive).
                 Select(c => new AvailableCourseViewModel
                 {
                     CourseId = c.Id,
@@ -39,13 +39,18 @@ namespace UniversityManagementSystem.Controllers
                     DoctorName = c.Doctor != null ? c.Doctor.FullName : "UNKNOWN",
                     EnrolledCount = c.Enrollments.Count(s => s.Status == "Enrolled"),
                     MaxStudent = c.MaxStudent,
-                    AlreadyEnrolled = c.Enrollments.Any(e => e.StudentId == student.Id && e.Status == "Enrolled")
+                    AlreadyEnrolled = c.Enrollments.Any(e => e.StudentId == student.Id && e.Status == "Enrolled"),
+                    EnrollmentId = c.Enrollments
+                        .Where(e => e.StudentId == student.Id && e.Status == "Enrolled")
+                        .Select(e => (int?)e.Id)
+                        .FirstOrDefault()
 
                 }).ToListAsync();
 
             return View(courses);
 
         }
+        
 
         [HttpPost]
         public async Task<IActionResult> Enroll(int courseId, string academicTerm)
@@ -105,6 +110,9 @@ namespace UniversityManagementSystem.Controllers
         public async Task<IActionResult> Drop(int enrollmentId)
         {
             var student = await _currentUser.GetCurrentStudentAsync();
+
+            if (student == null) return Forbid();
+
             var enrollment = await _db.Enrollments.FirstOrDefaultAsync(e =>
                 e.Id == enrollmentId && e.StudentId == student.Id);
 
