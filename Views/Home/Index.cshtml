@@ -24,6 +24,7 @@
 @if (Model.Doctor != null)
 {
     <h1>Welcome, @Model.Doctor.DoctorName</h1>
+    <div class="table-scroll">
     <table class="ledger mt-3">
         <thead><tr><th>Course</th><th>Enrolled Students</th><th></th></tr></thead>
         <tbody>
@@ -40,11 +41,13 @@
             }
         </tbody>
     </table>
+    </div>
 }
 
 @if (Model.Student != null)
 {
     <h1>Welcome, @Model.Student.StudentName</h1>
+    <div class="table-scroll">
     <table class="ledger mt-3">
         <thead><tr><th>Course</th><th>Attendance</th><th>Status</th></tr></thead>
         <tbody>
@@ -67,4 +70,5 @@
             }
         </tbody>
     </table>
+    </div>
 }

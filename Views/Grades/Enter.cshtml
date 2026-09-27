@@ -5,21 +5,13 @@
     Midterm out of @Model.MidtermMax | Quiz out of @Model.QuizMax | Final out of @Model.FinalMax
 </p>
 
-@if (TempData["Success"] != null)
-{
-    <div class="alert alert-success">@TempData["Success"]</div>
-}
-@if (TempData["Errors"] != null)
-{
-    <div class="alert alert-danger">@TempData["Errors"]</div>
-}
-
 <form asp-action="Enter" method="post">
     <input type="hidden" asp-for="CourseId" />
     <input type="hidden" asp-for="MidtermMax" />
     <input type="hidden" asp-for="QuizMax" />
     <input type="hidden" asp-for="FinalMax" />
 
+    <div class="table-scroll">
     <table class="table">
         <thead>
             <tr>
@@ -49,9 +41,10 @@
                         <input type="number" step="0.5" asp-for="StudentRows[i].FinalScore" class="form-control" style="width:90px" />
                     </td>
                 </tr>
-            }
-        </tbody>
-    </table>
+                }
+            </tbody>
+            </table>
+            </div>
 
-    <button type="submit" class="btn btn-primary">Save Grades</button>
+            <button type="submit" class="btn btn-primary">Save Grades</button>
 </form>

@@ -13,8 +13,15 @@
     <link rel="stylesheet" href="~/UniversityManagementSystem.styles.css" asp-append-version="true" />
 </head>
 <body>
+    @if (User.Identity != null && User.Identity.IsAuthenticated)
+    {
+        <button class="sidebar-toggle m-2" id="sidebarToggle" type="button">
+            <i class="bi bi-list"></i> Menu
+        </button>
+        <div class="sidebar-backdrop" id="sidebarBackdrop"></div>
+    }
     <div class="d-flex">
-        <nav class="sidebar"
+        <nav class="sidebar" id="sidebarNav"
              style="width: 260px; min-height: 100vh; background: var(--paper-raised); border-right: 1px solid var(--line);">
 
             @if (User.Identity != null && User.Identity.IsAuthenticated)
@@ -29,10 +36,10 @@
                             </div>
                         </div>
                     </div>
-                    <div class="d-flex gap-3 small">
-                        <a asp-controller="Account" asp-action="ChangePassword">Change Password</a>
+                    <div class="d-flex gap-2 small">
+                        <a asp-controller="Account" asp-action="ChangePassword" class="btn btn-sm btn-outline-secondary">Change Password</a>
                         <form asp-controller="Account" asp-action="Logout" method="post" class="m-0">
-                            <button type="submit" class="btn btn-link p-0 small" style="color: var(--rust);">Logout</button>
+                            <button type="submit" class="btn btn-sm btn-outline-danger">Logout</button>
                         </form>
                     </div>
                 </div>
@@ -85,6 +92,17 @@
             @RenderBody()
         </main>
     </div>
+
+    <script>
+            document.getElementById('sidebarToggle')?.addEventListener('click', function() {
+                document.getElementById('sidebarNav').classList.toggle('open');
+                document.getElementById('sidebarBackdrop').classList.toggle('open');
+            });
+            document.getElementById('sidebarBackdrop')?.addEventListener('click', function() {
+                document.getElementById('sidebarNav').classList.remove('open');
+                document.getElementById('sidebarBackdrop').classList.remove('open');
+            });
+    </script>
 
     @await RenderSectionAsync("Scripts", required: false)
 </body>

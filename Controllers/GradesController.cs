@@ -101,7 +101,7 @@ namespace UniversityManagementSystem.Controllers
 
             if (errors.Any())
             {
-                TempData["Errors"] = string.Join(" | ", errors);
+                TempData["Error"] = string.Join(" | ", errors);
             }
 
             await _db.SaveChangesAsync();

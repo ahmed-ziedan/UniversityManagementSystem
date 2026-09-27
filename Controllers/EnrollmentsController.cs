@@ -10,7 +10,7 @@ using UniversityManagementSystem.ViewModels;
 namespace UniversityManagementSystem.Controllers
 {
 
-    [Authorize(Roles = "Student")]
+    
     public class EnrollmentsController : Controller
     {
         private readonly ApplicationDbContext _db;
@@ -25,7 +25,7 @@ namespace UniversityManagementSystem.Controllers
         }
 
 
-
+        [Authorize(Roles = "Student")]
         public async Task<IActionResult> AvailableCourses()
         {
             var student = await _currentUser.GetCurrentStudentAsync();
@@ -50,9 +50,9 @@ namespace UniversityManagementSystem.Controllers
             return View(courses);
 
         }
-        
 
-        [HttpPost]
+
+        [Authorize(Roles = "Student"), HttpPost]
         public async Task<IActionResult> Enroll(int courseId, string academicTerm)
         {
             var student = await _currentUser.GetCurrentStudentAsync();
@@ -103,33 +103,6 @@ namespace UniversityManagementSystem.Controllers
             await _db.SaveChangesAsync();
 
             TempData["Success"] = "enrolling was successful.";
-            return RedirectToAction(nameof(AvailableCourses));
-        }
-
-        [HttpPost]
-        public async Task<IActionResult> Drop(int enrollmentId)
-        {
-            var student = await _currentUser.GetCurrentStudentAsync();
-
-            if (student == null) return Forbid();
-
-            var enrollment = await _db.Enrollments.FirstOrDefaultAsync(e =>
-                e.Id == enrollmentId && e.StudentId == student.Id);
-
-            if (enrollment == null) return NotFound();
-
-         
-            var hasGrades = await _db.Grades.AnyAsync(g =>
-                g.StudentId == student.Id && g.CourseId == enrollment.CourseId);
-            if (hasGrades)
-            {
-                TempData["Error"] = "The course cannot be deleted after grades recorded.";
-                return RedirectToAction(nameof(AvailableCourses));
-            }
-
-            enrollment.Status = "Dropped";
-            await _db.SaveChangesAsync();
-            TempData["Success"] = "Course deleted.";
             return RedirectToAction(nameof(AvailableCourses));
         }
 

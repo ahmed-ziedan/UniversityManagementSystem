@@ -2,11 +2,6 @@
 
 <h3>@Model.CourseTitle — @Model.SessionDate.ToShortDateString()</h3>
 
-@if (TempData["Success"] != null)
-{
-    <div class="alert alert-success">@TempData["Success"]</div>
-}
-
 <form asp-action="Take" method="get" class="mb-3 d-flex align-items-center gap-2">
     <input type="hidden" name="courseId" value="@Model.CourseId" />
     <label class="mb-0">Select date:</label>
@@ -18,6 +13,7 @@
     <input type="hidden" asp-for="CourseId" />
     <input type="hidden" asp-for="SessionDate" />
 
+    <div class="table-scroll">
     <table class="table">
         <thead>
             <tr><th>Code</th><th>Name</th><th>Present</th></tr>
@@ -38,6 +34,7 @@
             }
         </tbody>
     </table>
+    </div>
 
     <button type="submit" class="btn btn-primary">Save attendance</button>
 </form>

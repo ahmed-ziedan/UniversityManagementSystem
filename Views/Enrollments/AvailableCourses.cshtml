@@ -2,6 +2,7 @@
 
 <h3>Available Courses</h3>
 
+<div class="table-scroll">
 <table class="table">
     <thead>
         <tr>
@@ -26,13 +27,6 @@
                     @if (course.AlreadyEnrolled)
                     {
                         <span class="badge bg-secondary">Enrolled</span>
-                        <form asp-action="Drop" method="post" class="d-inline">
-                            <input type="hidden" name="enrollmentId" value="@course.EnrollmentId" />
-                            <button type="submit" class="btn btn-sm btn-outline-warning"
-                                    onclick="return confirm('Drop this course?');">
-                                Drop
-                            </button>
-                        </form>
                     }
                     else
                     {
@@ -47,3 +41,5 @@
         }
     </tbody>
 </table>
+</div>
+</div>

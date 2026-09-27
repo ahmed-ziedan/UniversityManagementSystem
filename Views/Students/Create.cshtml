@@ -4,11 +4,9 @@
     ViewData["Title"] = "Create";
 }
 
-<h1>Create</h1>
+<h1>New Student</h1>
 
-<h4>Student</h4>
-<hr />
-<div class="row">
+<div class="index-card row">
     <div class="col-md-4">
         <form asp-action="Create">
             <div asp-validation-summary="ModelOnly" class="text-danger"></div>
@@ -48,8 +46,8 @@
     </div>
 </div>
 
-<div>
-    <a asp-action="Index">Back to List</a>
+<div class="mt-3">
+    <a asp-action="Index" class="btn btn-outline-secondary btn-sm">Back to List</a>
 </div>
 
 @section Scripts {

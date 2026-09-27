@@ -2,6 +2,7 @@
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
 using UniversityManagementSystem.Data;
+using UniversityManagementSystem.Models;
 using UniversityManagementSystem.Services;
 using UniversityManagementSystem.ViewModels;
 
@@ -88,6 +89,8 @@ namespace UniversityManagementSystem.Controllers
 
         public IActionResult Privacy() => View();
 
-        public IActionResult Error() => View();
+        public IActionResult Error() => View(new ErrorViewModel { RequestId = System.Diagnostics.Activity.Current?.Id ?? HttpContext.TraceIdentifier });
     }
 }
+
+
